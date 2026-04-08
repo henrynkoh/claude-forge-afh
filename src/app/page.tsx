@@ -1,15 +1,10 @@
 import Link from "next/link";
 
+import { ForgeLoopSection } from "@/components/landing/ForgeLoopSection";
 import { GitHubFab } from "@/components/landing/GitHubFab";
 import { LandingNavDesktop, LandingNavMobile } from "@/components/landing/LandingNav";
 import { SectionQuickNav } from "@/components/landing/SectionQuickNav";
-import {
-  AFH_SERVICE_LINES,
-  CURRICULUM_DAYS,
-  ELEVEN_AGENTS,
-  POST_PROGRAM,
-  PROGRAM_OVERVIEW,
-} from "@/lib/curriculum-days";
+import { CURRICULUM_DAYS, POST_PROGRAM, PROGRAM_OVERVIEW } from "@/lib/curriculum-days";
 import { LANDING_NAV, SOURCE_VIDEO_URL, getGithubBlobUrl } from "@/lib/site";
 
 const features = [
@@ -340,66 +335,7 @@ export default function HomePage() {
             </div>
           </section>
 
-          {/* Forge loop: five AFH lines + eleven agents */}
-          <section id="forge-loop" className="landing-section border-b border-white/10 px-4 py-16 sm:px-6 sm:py-20">
-            <div className="mx-auto max-w-6xl">
-              <h2 className="text-sm font-semibold uppercase tracking-widest text-cyan-400/90">Forge loop</h2>
-              <p className="mt-2 text-3xl font-bold text-white">Five service lines · eleven agent roles</p>
-              <p className="mt-3 max-w-3xl text-zinc-400">
-                Same stack as the reference site: specialized agents, slash commands, skills, and MCP — mapped here to WABO,
-                compliance, placement, and operations. Humans approve licensing, placement, and family-facing messages.
-              </p>
-              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {AFH_SERVICE_LINES.map((line) => (
-                  <div
-                    key={line.id}
-                    className="rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 to-zinc-900/60 p-5 transition hover:border-cyan-400/50"
-                  >
-                    <p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">{line.title}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{line.blurb}</p>
-                  </div>
-                ))}
-              </div>
-              <p className="mt-10 text-xs font-semibold uppercase tracking-widest text-zinc-500">Forge agent roles (unchanged)</p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {ELEVEN_AGENTS.map((name) => (
-                  <span
-                    key={name}
-                    className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-100"
-                  >
-                    {name}
-                  </span>
-                ))}
-              </div>
-              <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {(
-                  [
-                    {
-                      k: "Evaluate",
-                      ex: "Score property or packet readiness — rubrics you own; agents never replace code officials or surveyors.",
-                    },
-                    {
-                      k: "Implement",
-                      ex: "Draft checklists, templates, and repo artifacts from redacted inputs; critic blocks scope creep.",
-                    },
-                    {
-                      k: "Critique",
-                      ex: "Reviewers + security catch PHI risks and weak citations before anything leaves your vault.",
-                    },
-                    {
-                      k: "Retro",
-                      ex: "Capture what failed in prompts; update skills and hooks after each cohort week.",
-                    },
-                  ] as const
-                ).map((row) => (
-                  <div key={row.k} className="rounded-2xl border border-cyan-500/25 bg-zinc-900/50 p-5">
-                    <p className="text-xs font-semibold uppercase tracking-wide text-cyan-300">{row.k}</p>
-                    <p className="mt-2 text-sm text-zinc-400">{row.ex}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
+          <ForgeLoopSection />
 
           {/* Tools */}
           <section id="tools" className="landing-section landing-section-alt border-b border-white/10 px-4 py-16 sm:px-6 sm:py-20">
